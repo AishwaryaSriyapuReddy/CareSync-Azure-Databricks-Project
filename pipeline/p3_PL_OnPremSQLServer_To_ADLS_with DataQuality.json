@@ -106,7 +106,7 @@
 			},
 			"DatabaseName": {
 				"type": "string",
-				"defaultValue": "tempdb"
+				"defaultValue": "DataQualityDemo"
 			},
 			"UserName": {
 				"type": "string",
@@ -118,11 +118,11 @@
 			},
 			"SchemaName": {
 				"type": "string",
-				"defaultValue": "shop"
+				"defaultValue": "dbo"
 			},
 			"TableName": {
-				"type": "string",
-				"defaultValue": "products"
+				"type": "array",
+				"defaultValue": "{'products','Customers','Orders'}"
 			},
 			"StorageAccountName": {
 				"type": "string",
@@ -130,7 +130,7 @@
 			},
 			"Container": {
 				"type": "string",
-				"defaultValue": "p2-onprem-rawdata"
+				"defaultValue": "p3-onprem-rawdata"
 			},
 			"adf_run_id": {
 				"type": "string"
