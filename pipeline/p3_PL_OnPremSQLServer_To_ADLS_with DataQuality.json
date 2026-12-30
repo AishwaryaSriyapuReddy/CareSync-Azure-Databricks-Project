@@ -9,7 +9,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "[\"Customers\", \"Orders\", \"Products\"]",
+						"value": "@pipeline().parameters.TableName",
 						"type": "Expression"
 					},
 					"activities": [
@@ -144,6 +144,10 @@
 			},
 			"adf_run_id": {
 				"type": "string"
+			},
+			"TableName": {
+				"type": "array",
+				"defaultValue": "{\"Customers\", \"Orders\", \"Products\"}"
 			}
 		},
 		"annotations": []
