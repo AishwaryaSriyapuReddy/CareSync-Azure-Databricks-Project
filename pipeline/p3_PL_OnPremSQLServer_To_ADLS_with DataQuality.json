@@ -3,100 +3,114 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Onprem-SQLServer to ADLS",
-				"type": "Copy",
+				"name": "ForEach1",
+				"type": "ForEach",
 				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 2,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
 				"userProperties": [],
 				"typeProperties": {
-					"source": {
-						"type": "SqlServerSource",
-						"queryTimeout": "02:00:00",
-						"partitionOption": "None"
+					"items": {
+						"value": "[\"Customers\", \"Orders\", \"Products\"]",
+						"type": "Expression"
 					},
-					"sink": {
-						"type": "DelimitedTextSink",
-						"storeSettings": {
-							"type": "AzureBlobFSWriteSettings"
-						},
-						"formatSettings": {
-							"type": "DelimitedTextWriteSettings",
-							"quoteAllText": true,
-							"fileExtension": ".txt"
+					"activities": [
+						{
+							"name": "Onprem-SQLServer to ADLS",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "p2_DS_SqlServerTable",
+									"type": "DatasetReference",
+									"parameters": {
+										"ServerName": {
+											"value": "@pipeline().parameters.ServerName",
+											"type": "Expression"
+										},
+										"DatabaseName": {
+											"value": "@pipeline().parameters.DatabaseName",
+											"type": "Expression"
+										},
+										"UserName": {
+											"value": "@pipeline().parameters.UserName",
+											"type": "Expression"
+										},
+										"SecretName": {
+											"value": "@pipeline().parameters.SecretName",
+											"type": "Expression"
+										},
+										"SchemaName": {
+											"value": "@pipeline().parameters.SchemaName",
+											"type": "Expression"
+										},
+										"TableName": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "p2_DS_ADLS_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"StorageAccountName": {
+											"value": "@pipeline().parameters.StorageAccountName",
+											"type": "Expression"
+										},
+										"Container": {
+											"value": "@pipeline().parameters.Container",
+											"type": "Expression"
+										},
+										"FolderPath": {
+											"value": "@concat(pipeline().parameters.DatabaseName, '/', pipeline().parameters.SchemaName, '/',item(), '/', formatDateTime(utcNow(), 'yyyy/MM/dd'))",
+											"type": "Expression"
+										},
+										"FileName": {
+											"value": "@concat(item(), '_', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '.csv')",
+											"type": "Expression"
+										}
+									}
+								}
+							]
 						}
-					},
-					"enableStaging": false,
-					"translator": {
-						"type": "TabularTranslator",
-						"typeConversion": true,
-						"typeConversionSettings": {
-							"allowDataTruncation": true,
-							"treatBooleanAsNumber": false
-						}
-					}
-				},
-				"inputs": [
-					{
-						"referenceName": "p2_DS_SqlServerTable",
-						"type": "DatasetReference",
-						"parameters": {
-							"ServerName": {
-								"value": "@pipeline().parameters.ServerName",
-								"type": "Expression"
-							},
-							"DatabaseName": {
-								"value": "@pipeline().parameters.DatabaseName",
-								"type": "Expression"
-							},
-							"UserName": {
-								"value": "@pipeline().parameters.UserName",
-								"type": "Expression"
-							},
-							"SecretName": {
-								"value": "@pipeline().parameters.SecretName",
-								"type": "Expression"
-							},
-							"SchemaName": {
-								"value": "@pipeline().parameters.SchemaName",
-								"type": "Expression"
-							},
-							"TableName": {
-								"value": "@pipeline().parameters.TableName",
-								"type": "Expression"
-							}
-						}
-					}
-				],
-				"outputs": [
-					{
-						"referenceName": "p2_DS_ADLS_CSV",
-						"type": "DatasetReference",
-						"parameters": {
-							"StorageAccountName": {
-								"value": "@pipeline().parameters.StorageAccountName",
-								"type": "Expression"
-							},
-							"Container": {
-								"value": "@pipeline().parameters.Container",
-								"type": "Expression"
-							},
-							"FolderPath": {
-								"value": "@concat(pipeline().parameters.DatabaseName, '/', pipeline().parameters.SchemaName, '/', pipeline().parameters.TableName, '/', formatDateTime(utcNow(), 'yyyy/MM/dd'))",
-								"type": "Expression"
-							},
-							"FileName": {
-								"value": "@concat(pipeline().parameters.TableName, '_', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '.csv')",
-								"type": "Expression"
-							}
-						}
-					}
-				]
+					]
+				}
 			}
 		],
 		"parameters": {
@@ -122,7 +136,7 @@
 			},
 			"TableName": {
 				"type": "array",
-				"defaultValue": "{'products','Customers','Orders'}"
+				"defaultValue": "products"
 			},
 			"StorageAccountName": {
 				"type": "string",
