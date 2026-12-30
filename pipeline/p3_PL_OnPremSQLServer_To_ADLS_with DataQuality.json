@@ -132,7 +132,13 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"storedProcedureName": "[DataQualityDemo_metadata].[RunValidations]"
+					"storedProcedureName": "[DataQualityDemo_metadata].[RunValidations]",
+					"storedProcedureParameters": {
+						"adf_run_id": {
+							"value": "1",
+							"type": "Int64"
+						}
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "p1_LS_AzureSqlDatabase",
