@@ -134,10 +134,6 @@
 				"type": "string",
 				"defaultValue": "dbo"
 			},
-			"TableName": {
-				"type": "array",
-				"defaultValue": "products"
-			},
 			"StorageAccountName": {
 				"type": "string",
 				"defaultValue": "saacaresync"
